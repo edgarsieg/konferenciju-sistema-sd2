@@ -1,9 +1,18 @@
 <?php
 
 return [
-    'required' => 'Laukas :attribute yra privalomas.',
-    'email' => 'Lauke :attribute turi būti teisingas el. pašto adresas.',
-    'date' => 'Lauke :attribute turi būti teisinga data.',
+    'required' => 'Laukas „:attribute“ yra privalomas.',
+    'email' => 'Įveskite tinkamą el. pašto adresą.',
+    'date_format' => 'Lauko „:attribute“ formatas netinkamas.',
+    'string' => 'Lauke „:attribute“ įveskite tekstą.',
+    'max' => [
+        'string' => 'Lauke „:attribute“ gali būti iki :max simbolių',
+    ],
+    'min' => [
+        'string' => 'Lauke „:attribute“ turi būti bent :min simboliai.',
+    ],
+    'unique' => 'Ši lauko „:attribute“ reikšmė jau naudojama.',
+    'confirmed' => 'Lauko „:attribute“ reikšmės nesutampa.',
 
     'attributes' => [
         'title' => 'pavadinimas',
@@ -15,5 +24,7 @@ return [
         'name' => 'vardas',
         'surname' => 'pavardė',
         'email' => 'el. paštas',
+        'password' => 'slaptažodis',
+        'password_confirmation' => 'slaptažodžio patvirtinimas',
     ],
 ];
