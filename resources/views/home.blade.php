@@ -48,7 +48,7 @@
                     {{ __('messages.client_description') }}
                 </p>
 
-                <a href="{{ route('client.conferences.index') }}"
+                <a href="{{ route('conferences.index') }}"
                    class="btn btn-primary">
                     {{ __('messages.open') }}
                 </a>
@@ -71,7 +71,7 @@
                     {{ __('messages.employee_description') }}
                 </p>
 
-                <a href="{{ route('employee.conferences.index') }}"
+                <a href="{{ route('conferences.index') }}"
                    class="btn btn-primary">
                     {{ __('messages.open') }}
                 </a>

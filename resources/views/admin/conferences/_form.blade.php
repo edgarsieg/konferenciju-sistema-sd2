@@ -33,7 +33,7 @@
 
     <div class="col-md-6 mb-3">
         <label class="form-label">{{ __('messages.time') }}</label>
-        <input type="time" name="time" required class="form-control @error('time') is-invalid @enderror" value="{{ old('time', $conference['time'] ?? '') }}">
+        <input type="time" name="time" required class="form-control @error('time') is-invalid @enderror" value="{{ old('time', $conference?->displayTime() ?? '') }}">
         @error('time')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror

@@ -21,12 +21,12 @@
                 {{ __('messages.home') }}
             </a>
 
-            <a href="{{ route('client.conferences.index') }}"
+            <a href="{{ route('conferences.index') }}"
                class="{{ request()->routeIs('client.*') ? 'active' : '' }}">
                 {{ __('messages.client') }}
             </a>
 
-            <a href="{{ route('employee.conferences.index') }}"
+            <a href="{{ route('conferences.index') }}"
                class="{{ request()->routeIs('employee.*') ? 'active' : '' }}">
                 {{ __('messages.employee') }}
             </a>
