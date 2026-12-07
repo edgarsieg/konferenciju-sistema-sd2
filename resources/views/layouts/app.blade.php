@@ -21,20 +21,19 @@
                 {{ __('messages.home') }}
             </a>
 
-            <a href="{{ route('conferences.index') }}"
-               class="{{ request()->routeIs('client.*') ? 'active' : '' }}">
-                {{ __('messages.client') }}
-            </a>
+            @role('client', 'employee', 'admin')
+                <a href="{{ route('conferences.index') }}"
+                   class="{{ request()->routeIs('conferences.*', 'admin.conferences.*') ? 'active' : '' }}">
+                    {{ __('messages.conferences') }}
+                </a>
+            @endrole
 
-            <a href="{{ route('conferences.index') }}"
-               class="{{ request()->routeIs('employee.*') ? 'active' : '' }}">
-                {{ __('messages.employee') }}
-            </a>
-
-            <a href="{{ route('admin.index') }}"
-               class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">
-                {{ __('messages.administrator') }}
-            </a>
+            @role('admin')
+                <a href="{{ route('admin.index') }}"
+                   class="{{ request()->routeIs('admin.index', 'admin.users.*') ? 'active' : '' }}">
+                    {{ __('messages.administrator') }}
+                </a>
+            @endrole
 
         </nav>
 

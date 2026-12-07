@@ -8,7 +8,7 @@ return [
     'employee' => 'Darbuotojas',
     'administrator' => 'Administratorius',
     'logout' => 'Atsijungti',
-    'demo_user' => 'Edgaras Sieg',
+
     'student_information' => 'Studento informacija',
     'student' => 'Studentas',
     'student_name' => 'Edgaras Sieg',
@@ -49,7 +49,7 @@ return [
     'delete' => 'Trinti',
     'cancel' => 'Atšaukti',
     'registration_success' => 'Sėkmingai užsiregistravote į konferenciją.',
-    'user_updated' => 'Naudotojo duomenys sėkmingai patikrinti.',
+    'user_updated' => 'Naudotojo duomenys atnaujinti.',
     'conference_created' => 'Konferencija sukurta.',
     'conference_updated' => 'Konferencijos duomenys sėkmingai atnaujinti.',
     'conference_deleted' => 'Konferencija ištrinta.',
@@ -64,4 +64,7 @@ return [
     'already_registered' => 'Jūs jau užsiregistravote.',
     'no_conferences' => 'Konferencijų nėra.',
     'no_registered_clients' => 'Užsiregistravusių klientų nėra.',
+    'forbidden' => 'Neturite prieigos prie šio puslapio.',
+    'page_not_found' => 'Puslapis nerastas.',
+    'too_many_attempts' => 'Per daug bandymų. Pabandykite vėliau.',
 ];

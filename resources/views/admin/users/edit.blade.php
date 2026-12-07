@@ -29,10 +29,7 @@
 
             <div class="mb-3">
                 <label class="form-label">{{ __('messages.email') }}</label>
-                <input type="email" name="email" required class="form-control @error('email') is-invalid @enderror" value="{{ old('email', $user['email']) }}">
-                @error('email')
-                    <div class="invalid-feedback">{{ $message }}</div>
-                @enderror
+                <input type="email" class="form-control" value="{{ $user->email }}" readonly>
             </div>
 
             <button class="btn btn-primary">{{ __('messages.save') }}</button>
