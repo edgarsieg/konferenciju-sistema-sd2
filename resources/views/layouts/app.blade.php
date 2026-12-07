@@ -21,20 +21,19 @@
                 {{ __('messages.home') }}
             </a>
 
-            <a href="{{ route('client.conferences.index') }}"
-               class="{{ request()->routeIs('client.*') ? 'active' : '' }}">
-                {{ __('messages.client') }}
-            </a>
+            @role('client', 'employee', 'admin')
+                <a href="{{ route('conferences.index') }}"
+                   class="{{ request()->routeIs('conferences.*', 'admin.conferences.*') ? 'active' : '' }}">
+                    {{ __('messages.conferences') }}
+                </a>
+            @endrole
 
-            <a href="{{ route('employee.conferences.index') }}"
-               class="{{ request()->routeIs('employee.*') ? 'active' : '' }}">
-                {{ __('messages.employee') }}
-            </a>
-
-            <a href="{{ route('admin.index') }}"
-               class="{{ request()->routeIs('admin.*') ? 'active' : '' }}">
-                {{ __('messages.administrator') }}
-            </a>
+            @role('admin')
+                <a href="{{ route('admin.index') }}"
+                   class="{{ request()->routeIs('admin.index', 'admin.users.*') ? 'active' : '' }}">
+                    {{ __('messages.administrator') }}
+                </a>
+            @endrole
 
         </nav>
 
@@ -49,11 +48,16 @@
             </div>
 
             <div class="topbar-user">
-                <span>{{ __('messages.demo_user') }}</span>
-
-                <button class="btn btn-outline-secondary btn-sm" disabled>
-                    {{ __('messages.logout') }}
-                </button>
+                @auth
+                    <span>{{ auth()->user()->name }} {{ auth()->user()->surname }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-outline-secondary btn-sm">{{ __('messages.logout') }}</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">{{ __('messages.login') }}</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">{{ __('messages.create_account') }}</a>
+                @endauth
             </div>
 
         </header>

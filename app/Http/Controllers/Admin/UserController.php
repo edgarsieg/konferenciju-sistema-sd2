@@ -3,60 +3,31 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
-    private function users(): array
-    {
-        return [
-            1 => [
-                'id' => 1,
-                'name' => 'Jonas',
-                'surname' => 'Jonaitis',
-                'email' => 'jonas@example.com',
-            ],
-            2 => [
-                'id' => 2,
-                'name' => 'Petras',
-                'surname' => 'Petraitis',
-                'email' => 'petras@example.com',
-            ],
-            3 => [
-                'id' => 3,
-                'name' => 'Ona',
-                'surname' => 'Onaitė',
-                'email' => 'ona@example.com',
-            ],
-        ];
-    }
-
     public function index()
     {
-        return view('admin.users.index', [
-            'users' => $this->users(),
-        ]);
+        $users = User::orderBy('surname')->orderBy('name')->get();
+
+        return view('admin.users.index', compact('users'));
     }
 
-    public function edit(int $id)
+    public function edit(User $user)
     {
-        $user = $this->users()[$id] ?? abort(404);
-
         return view('admin.users.edit', compact('user'));
     }
 
-    public function update(Request $request, int $id)
+    public function update(Request $request, User $user)
     {
-        $this->users()[$id] ?? abort(404);
+        $user->update($request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'surname' => ['required', 'string', 'max:255'],
+        ]));
 
-        $request->validate([
-            'name' => ['required'],
-            'surname' => ['required'],
-            'email' => ['required', 'email'],
-        ]);
-
-        return redirect()
-            ->route('admin.users.index')
+        return redirect()->route('admin.users.index')
             ->with('success', __('messages.user_updated'));
     }
 }

@@ -20,7 +20,7 @@
             <div class="card-body">
                 <h4>{{ __('messages.conference_management') }}</h4>
                 <p>{{ __('messages.conference_management_description') }}</p>
-                <a href="{{ route('admin.conferences.index') }}" class="btn btn-primary">{{ __('messages.open') }}</a>
+                <a href="{{ route('conferences.index') }}" class="btn btn-primary">{{ __('messages.open') }}</a>
             </div>
         </div>
     </div>
