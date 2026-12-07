@@ -36,3 +36,5 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::put('/conferences/{id}', [AdminConferenceController::class, 'update'])->name('conferences.update');
     Route::delete('/conferences/{id}', [AdminConferenceController::class, 'destroy'])->name('conferences.destroy');
 });
+
+require __DIR__.'/auth.php';

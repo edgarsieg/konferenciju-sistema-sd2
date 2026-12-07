@@ -49,11 +49,16 @@
             </div>
 
             <div class="topbar-user">
-                <span>{{ __('messages.demo_user') }}</span>
-
-                <button class="btn btn-outline-secondary btn-sm" disabled>
-                    {{ __('messages.logout') }}
-                </button>
+                @auth
+                    <span>{{ auth()->user()->name }} {{ auth()->user()->surname }}</span>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button class="btn btn-outline-secondary btn-sm">{{ __('messages.logout') }}</button>
+                    </form>
+                @else
+                    <a href="{{ route('login') }}" class="btn btn-outline-secondary btn-sm">{{ __('messages.login') }}</a>
+                    <a href="{{ route('register') }}" class="btn btn-primary btn-sm">{{ __('messages.create_account') }}</a>
+                @endauth
             </div>
 
         </header>

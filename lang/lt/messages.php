@@ -56,4 +56,9 @@ return [
     'past_conference_delete_error' => 'Įvykusios konferencijos šalinti negalima.',
     'delete_confirmation_title' => 'Ar tikrai norite ištrinti?',
     'delete_confirmation_text' => 'Patvirtinkite konferencijos šalinimą.',
+    'login' => 'Prisijungti',
+    'create_account' => 'Sukurti paskyrą',
+    'password' => 'Slaptažodis',
+    'password_confirmation' => 'Pakartokite slaptažodį',
+    'login_failed' => 'Neteisingas el. paštas arba slaptažodis.',
 ];
