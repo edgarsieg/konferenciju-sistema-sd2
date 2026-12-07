@@ -2,24 +2,43 @@
 
 namespace Database\Seeders;
 
+use App\Models\Conference;
+use App\Models\Role;
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment('local', 'testing')) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        DB::transaction(function (): void {
+            foreach (['admin', 'employee', 'client'] as $name) {
+                $user = User::firstOrCreate(
+                    ['email' => $name.'@example.test'],
+                    User::factory()->raw(['name' => ucfirst($name)]),
+                );
+
+                if ($user->wasRecentlyCreated) {
+                    $user->roles()->attach(Role::where('name', $name)->firstOrFail());
+                }
+            }
+
+            foreach (['upcoming' => 7, 'technology' => 14, 'past' => -7] as $key => $days) {
+                Conference::firstOrCreate(
+                    ['title' => __("demo.$key.title")],
+                    Conference::factory()->raw([
+                        'description' => __("demo.$key.description"),
+                        'speakers' => __("demo.$key.speakers"),
+                        'date' => now()->addDays($days)->toDateString(),
+                        'address' => __("demo.$key.address"),
+                    ]),
+                );
+            }
+        });
     }
 }
