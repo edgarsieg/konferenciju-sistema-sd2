@@ -18,9 +18,10 @@ class DatabaseSeeder extends Seeder
 
         DB::transaction(function (): void {
             foreach (['admin', 'employee', 'client'] as $name) {
+                $email = $name.'@example.test';
                 $user = User::firstOrCreate(
-                    ['email' => $name.'@example.test'],
-                    User::factory()->raw(['name' => ucfirst($name)]),
+                    ['email' => $email],
+                    User::factory()->raw(['name' => ucfirst($name), 'email' => $email]),
                 );
 
                 if ($user->wasRecentlyCreated) {

@@ -133,6 +133,21 @@ class Sd2WorkflowTest extends TestCase
         ]);
     }
 
+    public function test_demo_seeder_creates_the_documented_accounts_once(): void
+    {
+        $this->seed();
+        $this->seed();
+
+        foreach (['admin', 'employee', 'client'] as $role) {
+            $user = User::where('email', $role.'@example.test')->firstOrFail();
+            $this->assertTrue($user->hasRole($role));
+            $this->assertCredentials(['email' => $user->email, 'password' => 'password']);
+        }
+
+        $this->assertDatabaseCount('users', 3);
+    }
+
+
     private function createUserWithRole(string $role): User
     {
         $user = User::factory()->create();
